@@ -14,7 +14,7 @@ NOT corrected. Root causes, in order of impact:
 1. **Lexicon does not know the Pens.** `VOCABULARY`/`PROTECTED_DEV_TERMS` is a
    build-tool lexicon (`md, ts, git, commit, merge…`). Pens words the user
    types daily are absent — `pens`, `geode`, `yote`, `kairos`, `thresher`,
-   `mimetite`, `rhodochrosite`, `pseudobrookite`, `tailrec`, `squawk`,
+   `mimetite`, `mimetite`, `pseudobrookite`, `tailrec`, `squawk`,
    `pitchfork`, `mise`, `kappa`, `sigma`, `flotilla`, `nftables`, `aws`… With no
    dictionary hit and no valid-word entry, the spatial matcher tries to
    "correct" them into dictionary words — e.g. `yote → note` (Qwerty distance
@@ -32,7 +32,7 @@ NOT corrected. Root causes, in order of impact:
 
 ## Fix candidates (unapplied — documented for a follow-up todo)
 
-- A. Merge an Pens lexicon source of truth (`pens/geode/products/pseudobrookite/spec/` registers; `mimetite` provider/model names; `pitchfork.toml` daemon ids; `~/.tau` tool names) into `VALID_WORDS` at load time.
+- A. Merge an Pens lexicon source of truth (`pens/geode/product/pseudobrookite/spec/` registers; `mimetite` provider/model names; `pitchfork.toml` daemon ids; `~/.tau` tool names) into `VALID_WORDS` at load time.
 - B. Protect-by-pattern: any token that exists in a live Pens surface (path, daemon id, model tag, env key) must be PROTECTED_CODE, never corrected.
 - C. Replace silent `{text}` replacement with annotated corrections (list in the status line; keep original in metadata) so a bad correction is reversible.
 - D. Drop/raise the 5-char bypass for prose-only messages; keep it for CLI-looking input.

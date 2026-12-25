@@ -59,7 +59,7 @@ tells you what it actually saw.
 ## 9. Verification (binary, executable)
 
 ```bash
-cd /home/toxic/pens/geode/products/pseudobrookite
+cd /home/toxic/pens/geode/product/pseudobrookite
 bun run validate                          # typecheck + tests → green
 bun run analyze --spec spec/prompt-specimen-2026-10-28.md --workers 8
 bun -e "const j=require('./out/analysis.json'); console.log(j.verdict)"   # one-sentence verdict
